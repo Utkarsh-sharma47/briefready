@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BriefReady: paste a request, get a brief</title>
+<meta name="description" content="Paste one project request and get a draft brief that separates what the client confirmed from what is vague or missing. Nothing is invented, and nothing leaves your browser.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="card">
+
+  <header class="head">
+    <h1>BriefReady</h1>
+    <p class="fact">Paste a request, get a brief you can edit</p>
+    <p class="intro">A client message rarely says what it leaves out. BriefReady separates what the request confirms from what is vague or missing, quotes your own words, and drafts a brief with the open decisions marked To be confirmed.</p>
+  </header>
+
+  <section class="group">
+    <h2>The request</h2>
+    <textarea id="input" rows="7" aria-label="Paste the project request" placeholder="Paste one project request here, exactly as the client sent it."></textarea>
+    <div class="actions">
+      <button id="analyse" class="btn primary" type="button">Draft the brief</button>
+      <button id="copy-request" class="btn ghost" type="button">Copy request</button>
+    </div>
+    <p class="label">Or try an example</p>
+    <div class="examples" id="examples"></div>
+    <aside class="callout">
+      <strong>What happens to the text</strong>
+      It stays in this page. Nothing is sent to a server, no account is needed, and the page does not store what you paste.
+    </aside>
+  </section>
+
+  <div id="result" hidden></div>
+
+  <footer class="closing">Analysis runs in your browser. Nothing is sent, saved or shared from this page.</footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
