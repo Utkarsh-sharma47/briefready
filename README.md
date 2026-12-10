@@ -4,6 +4,9 @@ Paste one project request and get a draft brief that separates what the client a
 
 Built for CodeEncoders Hackathon 2026 (Round 2, The Build) by Utkarsh Sharma, team Scope Sentinels.
 
+- Live: https://utkarsh-sharma47.github.io/briefready/
+- Round 2 report: [docs/BriefReady_Round2_Build.pdf](docs/BriefReady_Round2_Build.pdf)
+
 ## What it does
 
 - **Paste one request**, or press one of three example buttons.
