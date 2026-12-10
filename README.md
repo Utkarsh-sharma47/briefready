@@ -51,7 +51,7 @@ Status rules:
 
 ## Testing
 
-Six requests were run through the deployed page; the results are in [`docs/TESTING.md`](docs/TESTING.md). 39 of 39 quotes verified against the pasted text. Four defects were found and fixed during those runs.
+Six requests were run through the deployed page; the results are in [`docs/TESTING.md`](docs/TESTING.md). 32 of 32 quotes verified against the pasted text. Six defects were found and fixed during those runs.
 
 ## Limits
 
