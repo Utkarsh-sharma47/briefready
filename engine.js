@@ -20,14 +20,14 @@ const ASKS = [
 const CHECKS = [
     { key: 'Scope: how many pages', test: /\b\d+\s*(pages?|screens?|sections?)\b|home ?page|about ?page|contact ?page|one ?page/i, question: 'How many pages or screens are in scope?' },
     { key: 'Content ownership', test: /\bi will provide|\bwe will provide|content|copy|images|photos|logo/i, question: 'Who supplies the text, images and logo, and by when?' },
-    { key: 'Deadline', test: /\bby\s|\bbefore\s|deadline|due\s|\b\d+\s*(days?|weeks?|months?)\b/i, question: 'What is the exact delivery date?' },
-    { key: 'Budget', test: /budget|₹|\$|rs\.?|inr|price|pay/i, question: 'What is the budget range?' },
+    { key: 'Deadline', test: /\bby\s|\bbefore\s|deadline|due\s|launch|go.?live|deliver(y|ed)?\s+(on|by)|\b\d+\s*(days?|weeks?|months?)\b|\b\d{1,2}[\/.]\d{1,2}|\b\d{1,2}\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)|\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+\d{1,2}/i, prefer: [/launch|go.?live|deadline|due\b|deliver(y|ed)?\s+(on|by)|delivery (is|date)/i, /\b\d{1,2}\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)/i, /\bby\s+\d|\bby\s+(the\s+)?(end|start|mid)/i], question: 'What is the exact delivery date?' },
+    { key: 'Budget', test: /budget|₹|\$|rs\.?|inr|price|cost|charges?|quote\b/i, question: 'What is the budget range?' },
     { key: 'Revision rounds', test: /revision|iteration|round of changes|rounds of changes/i, question: 'How many rounds of changes are included?' },
     { key: 'Definition of done', test: /approve|approval|sign.?off|acceptance|go.?live|handover|hand over/i, question: 'What counts as finished, and who signs it off?' },
     { key: 'Hosting and domain', test: /hosting|host|domain|deploy|server/i, question: 'Who sets up and pays for hosting and the domain?' },
-    { key: 'Technology', test: /react|next\.?js|wordpress|shopify|figma|webflow|python|node|php|flutter|stack/i, question: 'Is a particular platform or technology required?' },
-    { key: 'Audience and goal', test: /audience|customer|visitor|goal|purpose|sell|leads?/i, question: 'Who is this for, and what should it achieve?' },
-    { key: 'Payment terms', test: /advance|deposit|milestone payment|invoice|payment schedule/i, question: 'What is the payment schedule?' },
+    { key: 'Technology', test: /react|next\.?js|wordpress|shopify|figma|webflow|python|node|php|flutter|stack|html|css|javascript|typescript|vue|angular|svelte|astro|framer|laravel|django|ruby|java\b|swift|kotlin|firebase|supabase|strapi|sanity|wix|squarespace/i, question: 'Is a particular platform or technology required?' },
+    { key: 'Audience and goal', test: /audience|customer|visitor|goal|purpose|sell|leads?|students?|clients?|users?|buyers?|shoppers?|patients?|members?|readers?|viewers?|subscribers?|so that|aim/i, question: 'Who is this for, and what should it achieve?' },
+    { key: 'Payment terms', test: /advance|deposit|instal?lment|upfront|in advance|retainer|on delivery|on completion|\bhalf\b|\b50\s?%|net\s?\d+|milestone payment|invoice|payment schedule/i, question: 'What is the payment schedule?' },
 ];
 
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -92,7 +92,11 @@ export function analyse(request) {
     }
 
     for (const check of CHECKS) {
-        const match = sentences.find((s) => check.test.test(s));
+        const candidates = sentences.filter((s) => check.test.test(s));
+        const ranked = check.prefer
+            ? check.prefer.map((re) => candidates.find((s) => re.test(s))).find(Boolean)
+            : undefined;
+        const match = ranked || candidates[0];
         if (!match) {
             add(decisions, { category: check.key, status: 'Missing', quote: '', note: check.question });
             continue;
