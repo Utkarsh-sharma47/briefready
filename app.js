@@ -73,11 +73,15 @@ async function copyText(text, button) {
       document.execCommand('copy');
       document.body.removeChild(area);
     }
+    button.classList.add('is-done');
     button.textContent = 'Copied';
   } catch (error) {
     button.textContent = 'Copy blocked';
   }
-  setTimeout(() => { button.textContent = button.dataset.label; }, 1600);
+  setTimeout(() => {
+    button.classList.remove('is-done');
+    button.textContent = button.dataset.label;
+  }, 1600);
 }
 
 let state = null;
@@ -160,10 +164,32 @@ function renderChecklist() {
   });
 }
 
+const EMPTY_STATE = '<div class="empty"><p class="empty-title">Nothing drafted yet</p>' +
+  '<p>Paste a request above, or start from one of the three examples. Everything runs in this page.</p></div>';
+
+function showEmptyState() {
+  result.innerHTML = EMPTY_STATE;
+  result.hidden = false;
+}
+
 function run(text) {
   const value = text.trim();
-  if (!value) return;
-  render(analyse(value), value);
+  if (!value) {
+    input.focus();
+    return;
+  }
+  const button = document.getElementById('analyse');
+  const label = button.dataset.label || button.textContent;
+  button.dataset.label = label;
+  button.disabled = true;
+  button.classList.add('is-busy');
+  button.textContent = 'Drafting\u2026';
+  setTimeout(() => {
+    render(analyse(value), value);
+    button.disabled = false;
+    button.classList.remove('is-busy');
+    button.textContent = button.dataset.label;
+  }, 180);
 }
 
 document.getElementById('analyse').addEventListener('click', () => run(input.value));
@@ -173,6 +199,8 @@ document.getElementById('copy-request').addEventListener('click', (event) => cop
 input.addEventListener('keydown', (event) => {
   if (event.key === 'Enter' && (event.metaKey || event.ctrlKey)) run(input.value);
 });
+
+showEmptyState();
 
 EXAMPLES.forEach((example) => {
   const button = document.createElement('button');
